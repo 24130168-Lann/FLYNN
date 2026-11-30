@@ -6,6 +6,7 @@ import android.widget.Toast;
 import android.view.View;
 import com.example.doanltdd_flynn.encyclopedia.EncyclopediaActivity;
 import com.example.doanltdd_flynn.ui.HomeFragment;
+import com.example.doanltdd_flynn.ui.CommunityFragment;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -170,9 +171,7 @@ public class MainActivity extends AppCompatActivity {
 
         } else if (menuId == R.id.nav_community) {
 
-            return PlaceholderFragment.newInstance(
-                    "Cộng đồng\n(bạn phụ trách Cộng đồng sẽ thay phần này)"
-            );
+            return new CommunityFragment();
         }
 
         return PlaceholderFragment.newInstance(

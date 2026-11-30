@@ -122,10 +122,19 @@ public class CommunityFragment extends Fragment {
     }
 
     private String currentUserId() {
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        return user == null ? null : user.getUid();
-    }
 
+        FirebaseUser user = FirebaseAuth
+                .getInstance()
+                .getCurrentUser();
+
+        // Chưa đăng nhập hoặc đang sử dụng tài khoản ẩn danh
+        // đều được xem là khách.
+        if (user == null || user.isAnonymous()) {
+            return null;
+        }
+
+        return user.getUid();
+    }
     // Khách chỉ được xem, không đăng / thích / bình luận
     private boolean requireLogin(String action) {
         if (currentUserId() != null) return true;
