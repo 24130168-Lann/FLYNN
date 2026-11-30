@@ -2,7 +2,13 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:gravity="center_vertical" android:orientation="horizontal">
             <TextView android:id="@+id/btnBack" style="@style/Flynn.Back"/>
-            <TextView style="@style/Flynn.Title" android:text="Chuỗi và thành tích"/>
+            <TextView style="@style/Flynn.Title"
+
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Chuỗi và thành tích"
+                />
         </LinearLayout>
         <!--  Chuỗi hiện tại / dài nhất  -->
         <LinearLayout style="@style/Flynn.Panel" android:orientation="vertical">
