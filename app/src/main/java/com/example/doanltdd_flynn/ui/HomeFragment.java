@@ -21,8 +21,8 @@ import androidx.fragment.app.Fragment;
 import com.example.doanltdd_flynn.MainActivity;
 import com.example.doanltdd_flynn.R;
 import com.example.doanltdd_flynn.controller.MyPlantController;
-import com.example.doanltdd_flynn.model.MyPlant;
-import com.example.doanltdd_flynn.model.StreakSummary;
+import com.example.doanltdd_flynn.modell.MyPlant;
+import com.example.doanltdd_flynn.modell.StreakSummary;
 import com.example.doanltdd_flynn.utils.ChuoiUtil;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -118,7 +118,7 @@ public class HomeFragment extends Fragment {
         }
     }
 
-    // ===================== HEADER =====================
+
 
     private void capNhatNgayThang(TextView tvDate) {
 

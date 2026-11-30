@@ -4,7 +4,8 @@ import android.os.Bundle;
 import android.util.Log;
 import android.widget.Toast;
 import android.view.View;
-
+import com.example.doanltdd_flynn.encyclopedia.EncyclopediaActivity;
+import com.example.doanltdd_flynn.ui.HomeFragment;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -24,7 +25,7 @@ public class MainActivity extends AppCompatActivity {
     public static final String EXTRA_USER_NAME = "extra_user_name";
     private BottomNavigationView bottomNav;
 
-    private int selectedTab = R.id.nav_my_plants;
+    private int selectedTab = R.id.nav_home;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,7 +71,7 @@ public class MainActivity extends AppCompatActivity {
             return insets;
 
         });
-        startActivity(new Intent(this, com.example.doanltdd_flynn.encyclopedia.EncyclopediaActivity.class));
+
 
 
         // Dựng thanh điều hướng và Fragment ngay khi mở ứng dụng
@@ -106,17 +107,35 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+
     private void setupNavigation() {
 
         bottomNav.setOnItemSelectedListener(item -> {
 
-            openFragment(item.getItemId());
+            int menuId = item.getItemId();
+
+            // Bách khoa là Activity riêng.
+            // Không thay Fragment và không đổi tab hiện tại.
+            if (menuId == R.id.nav_encyclopedia) {
+
+                startActivity(new Intent(
+                        MainActivity.this,
+                        EncyclopediaActivity.class
+                ));
+
+                return false;
+            }
+
+            // Các tab còn lại sử dụng Fragment.
+            openFragment(menuId);
 
             return true;
         });
 
+        // Mặc định mở Trang chủ.
         bottomNav.setSelectedItemId(selectedTab);
     }
+
 
     // Chuyển giữa 5 tab
     public void openFragment(int menuId) {
@@ -140,9 +159,8 @@ public class MainActivity extends AppCompatActivity {
 
         } else if (menuId == R.id.nav_home) {
 
-            return PlaceholderFragment.newInstance(
-                    "Trang chủ\n(bạn phụ trách Trang chủ sẽ thay phần này)"
-            );
+            return new HomeFragment();
+
 
         } else if (menuId == R.id.nav_encyclopedia) {
 

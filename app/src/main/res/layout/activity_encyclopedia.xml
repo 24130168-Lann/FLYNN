@@ -8,23 +8,58 @@
     android:paddingHorizontal="16dp"
     android:paddingTop="14dp">
 
-    <TextView
-        android:id="@+id/tvEncyclopediaTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Bách khoa toàn thư"
-        android:textColor="#2C1E2A"
-        android:textSize="26sp"
-        android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/tvEncyclopediaSubtitle"
+    <!-- Thanh tiêu đề Bách khoa -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:text="Khám phá đặc điểm, cấu tạo và môi trường sống của từng loài cây"
-        android:textColor="#5C534A"
-        android:textSize="13sp" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Nút quay về Trang chủ -->
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="42dp"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Quay về Trang chủ"
+            android:text="‹"
+            android:textColor="@color/flynn_green"
+            android:textSize="36sp"
+            android:textStyle="normal" />
+
+        <!-- Tiêu đề và mô tả -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="6dp">
+
+            <TextView
+                android:id="@+id/tvEncyclopediaTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bách khoa toàn thư"
+                android:textColor="#2C1E2A"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvEncyclopediaSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Khám phá đặc điểm, cấu tạo và môi trường sống của từng loài cây"
+                android:textColor="#5C534A"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
 
     <EditText
         android:id="@+id/etSearchPlant"

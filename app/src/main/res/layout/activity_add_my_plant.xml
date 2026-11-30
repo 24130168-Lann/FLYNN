@@ -110,6 +110,62 @@
                     android:orientation="vertical"
                     android:padding="18dp">
 
+                    <!-- Khu vực ảnh cây trồng -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="18dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/imgSelectedPlant"
+                            android:layout_width="104dp"
+                            android:layout_height="104dp"
+                            android:contentDescription="Ảnh minh họa cây trồng"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_plant"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Small" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="Ảnh cây trồng"
+                                android:textColor="@color/flynn_text"
+                                android:textSize="15sp"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnChooseImage"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:backgroundTint="@color/flynn_green"
+                                android:text="Dùng ảnh mẫu"
+                                android:textAllCaps="false"
+                                android:textColor="@color/white"
+                                android:textSize="13sp"
+                                app:cornerRadius="12dp" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:text="Ảnh minh họa có sẵn trong bản demo."
+                                android:textColor="@color/flynn_text_secondary"
+                                android:textSize="11sp" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -207,29 +263,30 @@
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipSeed"
-                            style="@style/Widget.Flynn.StageChip"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Gieo"
-                            android:checkable="true" />
+                            android:checkable="true"
+                            app:chipStrokeWidth="1dp" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipSprout"
-                            style="@style/Widget.Flynn.StageChip"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Nảy mầm"
-                            android:checkable="true" />
+                            android:checkable="true"
+                            app:chipStrokeWidth="1dp" />
 
                         <com.google.android.material.chip.Chip
                             android:id="@+id/chipGrowing"
-                            style="@style/Widget.Flynn.StageChip"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Phát triển"
-                            android:checkable="true" />
+                            android:checkable="true"
+                            app:chipStrokeWidth="1dp" />
 
                     </com.google.android.material.chip.ChipGroup>
+
 
                     <TextView
                         android:layout_width="match_parent"

@@ -56,6 +56,32 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+
+
+        <activity
+            android:name=".RegisterActivity"
+            android:exported="false" />
+
+
+        <activity
+            android:name=".ui.AddPostActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+
+        <activity
+            android:name=".ui.PostDetailActivity"
+            android:exported="false" />
+
+
+        <activity
+            android:name=".ui.MyPostsActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
