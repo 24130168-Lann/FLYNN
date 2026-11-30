@@ -1,4 +1,4 @@
-package com.example.myapptrongcay;
+package com.example.doanltdd_flynn;
 
 import android.content.Intent;
 import android.os.Bundle;

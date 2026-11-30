@@ -21,7 +21,7 @@ public class MainActivity extends AppCompatActivity {
     private static final boolean DEV_AUTO_ANONYMOUS_LOGIN = false;
 
     private static final String KEY_TAB = "selected_tab";
-
+    public static final String EXTRA_USER_NAME = "extra_user_name";
     private BottomNavigationView bottomNav;
 
     private int selectedTab = R.id.nav_my_plants;

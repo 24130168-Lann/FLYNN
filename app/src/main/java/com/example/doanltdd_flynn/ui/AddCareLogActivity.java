@@ -14,9 +14,9 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.doanltdd_flynn.R;
-import com.example.doanltdd_flynn.model.CareLog;
-import com.example.doanltdd_flynn.model.CareType;
-import com.example.doanltdd_flynn.model.MyPlant;
+import com.example.doanltdd_flynn.modell.CareLog;
+import com.example.doanltdd_flynn.modell.CareType;
+import com.example.doanltdd_flynn.modell.MyPlant;
 import com.example.doanltdd_flynn.repository.LocalTestStore;
 import com.example.doanltdd_flynn.utils.ChuoiUtil;
 import com.example.doanltdd_flynn.utils.UiUtil;

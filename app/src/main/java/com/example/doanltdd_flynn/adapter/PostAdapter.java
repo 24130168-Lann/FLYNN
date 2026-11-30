@@ -21,8 +21,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.example.doanltdd_flynn.R;
-import com.example.doanltdd_flynn.model.Post;
-import com.example.doanltdd_flynn.model.PostCategory;
+import com.example.doanltdd_flynn.modell.Post;
+import com.example.doanltdd_flynn.modell.PostCategory;
 import com.example.doanltdd_flynn.utils.TimeUtil;
 import com.google.android.material.card.MaterialCardView;
 

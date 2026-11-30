@@ -1,6 +1,6 @@
 package com.example.doanltdd_flynn.repository;
 
-import com.example.doanltdd_flynn.model.User;
+import com.example.doanltdd_flynn.modell.User;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.FirebaseFirestore;

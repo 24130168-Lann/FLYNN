@@ -1,8 +1,8 @@
 package com.example.doanltdd_flynn.utils;
 
-import com.example.doanltdd_flynn.model.MyPlant;
-import com.example.doanltdd_flynn.model.StreakState;
-import com.example.doanltdd_flynn.model.StreakSummary;
+import com.example.doanltdd_flynn.modell.MyPlant;
+import com.example.doanltdd_flynn.modell.StreakState;
+import com.example.doanltdd_flynn.modell.StreakSummary;
 
 import java.time.LocalDate;
 import java.time.ZoneId;

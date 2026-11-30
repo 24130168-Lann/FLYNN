@@ -10,7 +10,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.doanltdd_flynn.model.CareType;
+import com.example.doanltdd_flynn.modell.CareType;
 
 import java.time.LocalDate;
 import java.util.function.Consumer;

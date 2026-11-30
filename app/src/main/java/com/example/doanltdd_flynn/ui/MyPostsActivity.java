@@ -1,4 +1,4 @@
-package com.example.trangcanhan;
+package com.example.doanltdd_flynn.ui;
 
 import android.content.Context;
 import android.os.Bundle;
