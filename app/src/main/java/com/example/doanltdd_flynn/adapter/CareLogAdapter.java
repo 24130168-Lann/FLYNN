@@ -14,8 +14,8 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.doanltdd_flynn.R;
-import com.example.doanltdd_flynn.model.CareLog;
-import com.example.doanltdd_flynn.model.CareType;
+import com.example.doanltdd_flynn.modell.CareLog;
+import com.example.doanltdd_flynn.modell.CareType;
 import com.example.doanltdd_flynn.utils.ChuoiUtil;
 import com.example.doanltdd_flynn.utils.UiUtil;
 import com.google.android.material.chip.Chip;

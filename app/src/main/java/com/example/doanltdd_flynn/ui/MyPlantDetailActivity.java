@@ -22,10 +22,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.doanltdd_flynn.R;
 import com.example.doanltdd_flynn.adapter.CareLogAdapter;
-import com.example.doanltdd_flynn.model.CareLog;
-import com.example.doanltdd_flynn.model.CareType;
-import com.example.doanltdd_flynn.model.MyPlant;
-import com.example.doanltdd_flynn.model.StreakState;
+import com.example.doanltdd_flynn.modell.CareLog;
+import com.example.doanltdd_flynn.modell.CareType;
+import com.example.doanltdd_flynn.modell.MyPlant;
+import com.example.doanltdd_flynn.modell.StreakState;
 import com.example.doanltdd_flynn.repository.LocalTestStore;
 import com.example.doanltdd_flynn.utils.ChuoiUtil;
 import com.example.doanltdd_flynn.utils.UiUtil;

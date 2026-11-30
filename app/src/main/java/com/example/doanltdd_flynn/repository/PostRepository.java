@@ -1,8 +1,8 @@
 package com.example.doanltdd_flynn.repository;
 
-import com.example.doanltdd_flynn.model.Comment;
-import com.example.doanltdd_flynn.model.Post;
-import com.example.doanltdd_flynn.model.PostCategory;
+import com.example.doanltdd_flynn.modell.Comment;
+import com.example.doanltdd_flynn.modell.Post;
+import com.example.doanltdd_flynn.modell.PostCategory;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.CollectionReference;

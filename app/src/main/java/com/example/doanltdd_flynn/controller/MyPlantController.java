@@ -1,8 +1,8 @@
 package com.example.doanltdd_flynn.controller;
-import com.example.doanltdd_flynn.model.MyPlant;
-import com.example.doanltdd_flynn.model.PlantHistory;
-import com.example.doanltdd_flynn.model.PlantSuggestion;
-import com.example.doanltdd_flynn.model.StreakSummary;
+import com.example.doanltdd_flynn.modell.MyPlant;
+import com.example.doanltdd_flynn.modell.PlantHistory;
+import com.example.doanltdd_flynn.modell.PlantSuggestion;
+import com.example.doanltdd_flynn.modell.StreakSummary;
 import com.example.doanltdd_flynn.repository.MyPlantRepository;
 import com.example.doanltdd_flynn.repository.PlantHistoryRepository;
 import com.example.doanltdd_flynn.repository.PlantSuggestionRepository;

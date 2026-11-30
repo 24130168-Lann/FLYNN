@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.example.doanltdd_flynn.R;
-import com.example.doanltdd_flynn.model.MyPlant;
+import com.example.doanltdd_flynn.modell.MyPlant;
 import com.example.doanltdd_flynn.utils.ChuoiUtil;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;

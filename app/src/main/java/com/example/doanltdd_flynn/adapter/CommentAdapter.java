@@ -9,7 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.doanltdd_flynn.R;
-import com.example.doanltdd_flynn.model.Comment;
+import com.example.doanltdd_flynn.modell.Comment;
 import com.example.doanltdd_flynn.utils.TimeUtil;
 
 import java.util.ArrayList;

@@ -1,9 +1,9 @@
 package com.example.doanltdd_flynn.controller;
 
-import com.example.doanltdd_flynn.model.Comment;
-import com.example.doanltdd_flynn.model.PlantSuggestion;
-import com.example.doanltdd_flynn.model.Post;
-import com.example.doanltdd_flynn.model.PostCategory;
+import com.example.doanltdd_flynn.modell.Comment;
+import com.example.doanltdd_flynn.modell.PlantSuggestion;
+import com.example.doanltdd_flynn.modell.Post;
+import com.example.doanltdd_flynn.modell.PostCategory;
 import com.example.doanltdd_flynn.repository.ImageRepository;
 import com.example.doanltdd_flynn.repository.PlantSuggestionRepository;
 import com.example.doanltdd_flynn.repository.PostRepository;

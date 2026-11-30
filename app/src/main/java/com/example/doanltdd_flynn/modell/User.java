@@ -1,5 +1,5 @@
 
-package com.example.doanltdd_flynn.model;
+package com.example.doanltdd_flynn.modell;
 import com.google.firebase.firestore.PropertyName;
 
 public class User {

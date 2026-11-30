@@ -1,8 +1,8 @@
 package com.example.doanltdd_flynn.controller;
 
-import com.example.doanltdd_flynn.model.CareLog;
-import com.example.doanltdd_flynn.model.CareType;
-import com.example.doanltdd_flynn.model.MyPlant;
+import com.example.doanltdd_flynn.modell.CareLog;
+import com.example.doanltdd_flynn.modell.CareType;
+import com.example.doanltdd_flynn.modell.MyPlant;
 import com.example.doanltdd_flynn.repository.CareLogRepository;
 import com.example.doanltdd_flynn.repository.MyPlantRepository;
 import com.example.doanltdd_flynn.repository.UserRepository;

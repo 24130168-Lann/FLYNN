@@ -1,4 +1,4 @@
-package com.example.doanltdd_flynn.model;
+package com.example.doanltdd_flynn.modell;
 
 import java.util.ArrayList;
 import java.util.List;

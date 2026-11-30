@@ -1,11 +1,11 @@
-package com.example.doanltdd_flynn.model;
+package com.example.doanltdd_flynn.modell;
 import com.google.firebase.firestore.PropertyName;
 
 public class User {
 
     private String userId;package com.example.doanltdd_flynn.repository;
 
-import com.example.doanltdd_flynn.model.CareLog;
+import com.example.doanltdd_flynn.modell.CareLog;
 import com.example.doanltdd_flynn.utils.TaskHelper;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
