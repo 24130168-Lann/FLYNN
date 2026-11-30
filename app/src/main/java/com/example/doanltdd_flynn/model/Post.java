@@ -1,6 +1,5 @@
 package com.example.doanltdd_flynn.modell;
 
-import com.example.doanltdd_flynn.modell.PostCategory;
 import com.google.firebase.firestore.Exclude;
 
 import java.util.ArrayList;

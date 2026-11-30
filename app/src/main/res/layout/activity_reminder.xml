@@ -1,7 +1,11 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/flynn_bg" android:orientation="vertical" android:padding="18dp">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:gravity="center_vertical" android:orientation="horizontal">
         <TextView android:id="@+id/btnBack" style="@style/Flynn.Back"/>
-        <TextView style="@style/Flynn.Title" android:text="Nhắc nhở chăm sóc"/>
+        <TextView style="@style/Flynn.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Nhắc nhở chăm sóc"/>
     </LinearLayout>
     <LinearLayout style="@style/Flynn.Panel" android:gravity="center_vertical" android:orientation="horizontal">
         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">

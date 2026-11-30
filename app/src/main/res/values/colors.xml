@@ -30,4 +30,20 @@
     <color name="flynn_grey_light">#FFEAE8E1</color>
     <color name="flynn_red">#FFC62828</color>
     <color name="flynn_red_light">#FFFCE8E6</color>
+
+    <color name="flynn_bg">#FFF6F5EF</color>
+    <color name="flynn_brown">#FFB86E14</color>
+    <color name="flynn_brown_text">#FF98500D</color>
+    <color name="flynn_text_gray">#FF99918A</color>
+    <color name="flynn_day_off_text">#FF68766D</color>
+    <color name="flynn_orange_bg">#FFFFF1E0</color>
+    <color name="flynn_line">#FFE2DFD5</color>
+    <color name="flynn_card">#FFFFFFFF</color>
+    <color name="flynn_nav_off">#FF6B706B</color>
+    <color name="flynn_mute">#FF6B706B</color>
+    <color name="flynn_ink">#FF1F241F</color>
+    <color name="flynn_rest_soft">#FFEAE8E1</color>
+    <color name="flynn_green_soft">#FFDCE7E0</color>
+    <color name="flynn_border">#FFE2DFD5</color>
+    <color name="day_off">#FFEAE8E1</color>
 </resources>
