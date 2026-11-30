@@ -1,7 +1,0 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Flynn.Panel" android:orientation="horizontal">
-    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-        <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/flynn_ink" android:textSize="15sp" android:textStyle="bold"/>
-        <TextView android:id="@+id/tvBody" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/flynn_mute" android:textSize="13sp"/>
-    </LinearLayout>
-    <TextView android:id="@+id/btnDelete" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="6dp" android:text="Xóa" android:textColor="@color/flynn_warn" android:textStyle="bold" android:clickable="true" android:focusable="true"/>
-</LinearLayout>
