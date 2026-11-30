@@ -2,7 +2,32 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="flynn_green">#26664B</color>
-    <color name="flynn_green_light">#E8F6E9</color>
+
     <color name="flynn_cream">#F8F4EB</color>
+
+    <!-- Bảng màu chủ đạo Flynn -->
+    <color name="flynn_green">#FF2F6B4F</color>
+    <color name="flynn_green_dark">#FF1F5239</color>
+    <color name="flynn_green_light">#FFDCE7E0</color>
+    <color name="flynn_purple">#FF7378C8</color>
+    <color name="flynn_purple_dark">#FF5B5FB0</color>
+    <color name="flynn_yellow">#FFE0A63A</color>
+    <color name="flynn_background">#FFF6F5EF</color>
+
+    <!-- Màu bề mặt, viền và chữ -->
+    <color name="flynn_surface">#FFFFFFFF</color>
+    <color name="flynn_stroke">#FFE2DFD5</color>
+    <color name="flynn_input_stroke">#FFD9D5C9</color>
+    <color name="flynn_text">#FF1F241F</color>
+    <color name="flynn_text_secondary">#FF6B706B</color>
+    <color name="flynn_text_hint">#FF8E928E</color>
+
+    <!-- Màu trạng thái phụ trợ -->
+    <color name="flynn_orange">#FFB86E14</color>
+    <color name="flynn_orange_light">#FFFAECD6</color>
+    <color name="flynn_blue_dot">#FF3B82C4</color>
+    <color name="flynn_grey">#FF757575</color>
+    <color name="flynn_grey_light">#FFEAE8E1</color>
+    <color name="flynn_red">#FFC62828</color>
+    <color name="flynn_red_light">#FFFCE8E6</color>
 </resources>

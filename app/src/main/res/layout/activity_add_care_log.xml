@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/flynn_background"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/flynn_background"
+        android:paddingEnd="18dp"
+        app:contentInsetStartWithNavigation="0dp"
+        app:elevation="0dp"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@color/flynn_green"
+        app:title="Quay lại"
+        app:titleTextAppearance="@style/TextAppearance.Material3.TitleMedium"
+        app:titleTextColor="@color/flynn_green">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_gravity="end|center_vertical"
+            android:contentDescription="Logo Flynn"
+            android:scaleType="centerCrop"
+            android:src="@drawable/flynn_ic_logo"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Small" />
+
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <ScrollView
+        android:id="@+id/scrollCareLog"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="32dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:letterSpacing="-0.01"
+                android:text="Nhật ký"
+                android:textColor="@color/flynn_text"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvPlantName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cà chua"
+                    android:textColor="@color/flynn_text_secondary"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="  ·  "
+                    android:textColor="@color/flynn_text_secondary"
+                    android:textSize="14sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:boxBackgroundMode="none"
+                    app:hintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        android:clickable="false"
+                        android:cursorVisible="false"
+                        android:focusable="false"
+                        android:inputType="none"
+                        android:padding="0dp"
+                        android:text="16/11/2026"
+                        android:textColor="@color/flynn_text_secondary"
+                        android:textSize="14sp" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Việc đã làm"
+                android:textColor="@color/flynn_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="@color/flynn_surface"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/flynn_stroke"
+                app:strokeWidth="1dp">
+
+                <CheckBox
+                    android:id="@+id/cbWatering"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:buttonTint="@color/flynn_green"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Tưới nước"
+                    android:textColor="@color/flynn_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="@color/flynn_surface"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/flynn_stroke"
+                app:strokeWidth="1dp">
+
+                <CheckBox
+                    android:id="@+id/cbFertilizing"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:buttonTint="@color/flynn_green"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Bón phân"
+                    android:textColor="@color/flynn_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="@color/flynn_surface"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/flynn_stroke"
+                app:strokeWidth="1dp">
+
+                <CheckBox
+                    android:id="@+id/cbPruning"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:buttonTint="@color/flynn_green"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Tỉa cành / buộc giàn"
+                    android:textColor="@color/flynn_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="@color/flynn_surface"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/flynn_stroke"
+                app:strokeWidth="1dp">
+
+                <CheckBox
+                    android:id="@+id/cbOther"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:buttonTint="@color/flynn_green"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Chăm sóc khác"
+                    android:textColor="@color/flynn_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Tình trạng cây"
+                android:textColor="@color/flynn_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:scrollbars="none">
+
+                <RadioGroup
+                    android:id="@+id/rgPlantCondition"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rbGood"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_status"
+                        android:backgroundTint="@color/flynn_surface"
+                        android:buttonTint="@color/flynn_green"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="16dp"
+                        android:text="Khỏe"
+                        android:textColor="@color/flynn_text"
+                        android:textSize="13sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbNormal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_status"
+                        android:backgroundTint="@color/flynn_surface"
+                        android:buttonTint="@color/flynn_green"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="16dp"
+                        android:text="Bình thường"
+                        android:textColor="@color/flynn_text"
+                        android:textSize="13sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbNeedsCare"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_status"
+                        android:backgroundTint="@color/flynn_surface"
+                        android:buttonTint="@color/flynn_green"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="16dp"
+                        android:text="Cần chăm sóc"
+                        android:textColor="@color/flynn_text"
+                        android:textSize="13sp" />
+
+                </RadioGroup>
+
+            </HorizontalScrollView>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Ghi chú"
+                android:textColor="@color/flynn_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilNote"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:boxBackgroundColor="@color/flynn_surface"
+                app:boxCornerRadiusBottomEnd="18dp"
+                app:boxCornerRadiusBottomStart="18dp"
+                app:boxCornerRadiusTopEnd="18dp"
+                app:boxCornerRadiusTopStart="18dp"
+                app:boxStrokeColor="@color/flynn_input_stroke"
+                app:boxStrokeWidth="1dp"
+                app:boxStrokeWidthFocused="1.5dp"
+                app:hintEnabled="false">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top|start"
+                    android:hint="Viết ghi chú cho ngày hôm nay..."
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLength="500"
+                    android:minLines="4"
+                    android:padding="16dp"
+                    android:textColor="@color/flynn_text"
+                    android:textColorHint="@color/flynn_text_hint"
+                    android:textSize="14sp" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Ảnh"
+                android:textColor="@color/flynn_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnChooseImages"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="84dp"
+                    android:layout_height="84dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="+"
+                    android:textColor="@color/flynn_green"
+                    android:textSize="26sp"
+                    app:backgroundTint="@color/flynn_surface"
+                    app:cornerRadius="18dp"
+                    app:strokeColor="@color/flynn_green"
+                    app:strokeWidth="1.5dp" />
+
+                <TextView
+                    android:id="@+id/tvSelectedImages"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:text="Đã chọn 0 ảnh"
+                    android:textColor="@color/flynn_text_secondary"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSave"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="24dp"
+                android:backgroundTint="@color/flynn_green"
+                android:text="Lưu nhật ký"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:cornerRadius="18dp"
+                app:elevation="0dp" />
+
+            <TextView
+                android:id="@+id/tvHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:lineSpacingExtra="2dp"
+                android:text="Lưu nhật ký sẽ được tính vào chuỗi hôm nay"
+                android:textColor="@color/flynn_text_secondary"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

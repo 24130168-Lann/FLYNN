@@ -1,3 +1,8 @@
 <resources>
-    <string name="app_name">DoAnLTDD_FLYNN</string>
+    <string name="app_name">Flynn</string>
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_encyclopedia">Bách khoa</string>
+    <string name="nav_my_plants">Cây của tôi</string>
+    <string name="nav_community">Cộng đồng</string>
+    <string name="nav_profile">Cá nhân</string>
 </resources>
