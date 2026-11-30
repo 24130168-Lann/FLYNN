@@ -1,0 +1,46 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/flynn_bg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:id="@+id/btnBack" style="@style/Flynn.Back"/>
+            <TextView style="@style/Flynn.Title" android:text="Chuỗi và thành tích"/>
+        </LinearLayout>
+        <!--  Chuỗi hiện tại / dài nhất  -->
+        <LinearLayout style="@style/Flynn.Panel" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:id="@+id/tvCurrent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/flynn_green" android:textSize="40sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chuỗi hiện tại (ngày)" android:textColor="@color/flynn_mute" android:textSize="12sp"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:orientation="vertical">
+                    <TextView android:id="@+id/tvBest" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/flynn_green" android:textSize="40sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chuỗi dài nhất (ngày)" android:textColor="@color/flynn_mute" android:textSize="12sp"/>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:id="@+id/tvStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="12dp" android:paddingStart="12dp" android:paddingTop="4dp" android:paddingEnd="12dp" android:paddingBottom="4dp" android:textColor="@color/flynn_ink" android:textSize="12sp" android:textStyle="bold"/>
+            <LinearLayout android:id="@+id/layoutWeek" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal"/>
+        </LinearLayout>
+        <!--  Trạng thái Tạm nghỉ  -->
+        <LinearLayout android:id="@+id/layoutRest" style="@style/Flynn.Panel" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Chuỗi đang tạm nghỉ. Bạn không còn cây Đang trồng nên chuỗi được giữ nguyên, không bị đặt lại. Thêm một cây mới để tiếp tục." android:textColor="@color/flynn_ink" android:textSize="13sp"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAddFromRest" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Thêm cây để tiếp tục chuỗi"/>
+        </LinearLayout>
+        <!--  Lịch sử chuỗi  -->
+        <LinearLayout style="@style/Flynn.Panel" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Lịch sử chuỗi" android:textColor="@color/flynn_ink" android:textSize="15sp" android:textStyle="bold"/>
+            <LinearLayout android:id="@+id/layoutHistory" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+        </LinearLayout>
+        <!--  Quy tắc  -->
+        <LinearLayout style="@style/Flynn.Panel" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="6dp" android:text="Quy tắc tính chuỗi" android:textColor="@color/flynn_ink" android:textSize="15sp" android:textStyle="bold"/>
+            <TextView style="@style/Flynn.Note" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Chuỗi chỉ tăng khi bạn chăm cây Đang trồng hoặc chuyển cây sang Đã thu hoạch, không tính việc mở ứng dụng. Chăm nhiều lần trong ngày chỉ tính một lần. Bỏ lỡ hơn một ngày, chuỗi đặt lại về 1. Khi không còn cây Đang trồng, chuỗi chuyển sang Tạm nghỉ và được giữ nguyên."/>
+        </LinearLayout>
+        <!--  Nút thử (chỉ để kiểm thử, xóa khi nối dữ liệu thật)  -->
+        <LinearLayout style="@style/Flynn.Panel" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:text="Thử mô phỏng" android:textColor="@color/flynn_ink" android:textSize="15sp" android:textStyle="bold"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCare" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Đánh dấu chăm sóc hôm nay"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnMissed" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bỏ lỡ 2 ngày rồi chăm sóc"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnHarvest" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thu hoạch cây đang trồng cuối cùng"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnAdd" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thêm cây mới"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

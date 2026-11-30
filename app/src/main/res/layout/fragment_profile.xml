@@ -1,0 +1,51 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/flynn_bg" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <!--  Logo + chuông nhắc nhở  -->
+        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:gravity="center_vertical" android:orientation="horizontal">
+                <FrameLayout android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/bg_mark">
+                    <ImageView android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="center" android:importantForAccessibility="no" android:src="@drawable/ic_leaf"/>
+                </FrameLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:fontFamily="serif" android:text="Flynn" android:textColor="@color/flynn_green" android:textSize="26sp" android:textStyle="italic"/>
+            </LinearLayout>
+            <ImageButton android:id="@+id/btnBell" android:layout_width="34dp" android:layout_height="34dp" android:layout_alignParentEnd="true" android:layout_centerVertical="true" android:background="@drawable/bg_round" android:contentDescription="Nhắc nhở chăm sóc" android:src="@drawable/ic_bell"/>
+        </RelativeLayout>
+        <!--  Ảnh đại diện: chạm để đổi  -->
+        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/imgAvatar" android:layout_width="150dp" android:layout_height="150dp" android:layout_gravity="center_horizontal" android:layout_marginTop="16dp" android:background="@drawable/bg_avatar" android:contentDescription="Đổi ảnh đại diện" android:padding="35dp" android:scaleType="centerCrop" android:src="@drawable/ic_person" app:shapeAppearanceOverlay="@style/Circle"/>
+        <TextView android:id="@+id/tvName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center" android:textColor="@color/flynn_ink" android:textSize="26sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tvEmail" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:gravity="center" android:textColor="@color/flynn_mute" android:textSize="13sp"/>
+        <!--  3 ô thống kê  -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="22dp" android:baselineAligned="false" android:orientation="horizontal">
+            <LinearLayout style="@style/Flynn.Panel" android:layout_width="0dp" android:layout_marginEnd="5dp" android:layout_marginBottom="0dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:padding="12dp">
+                <TextView android:id="@+id/tvGrowing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/flynn_ink" android:textSize="30sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cây đang trồng" android:textColor="@color/flynn_mute" android:textSize="11sp"/>
+            </LinearLayout>
+            <LinearLayout style="@style/Flynn.Panel" android:layout_width="0dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:layout_marginBottom="0dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:padding="12dp">
+                <TextView android:id="@+id/tvBest" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/flynn_ink" android:textSize="30sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chuỗi dài nhất" android:textColor="@color/flynn_mute" android:textSize="11sp"/>
+            </LinearLayout>
+            <LinearLayout style="@style/Flynn.Panel" android:layout_width="0dp" android:layout_marginStart="5dp" android:layout_marginBottom="0dp" android:layout_weight="1" android:gravity="center" android:orientation="vertical" android:padding="12dp">
+                <TextView android:id="@+id/tvPosts" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/flynn_ink" android:textSize="30sp" android:textStyle="bold"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bài đăng" android:textColor="@color/flynn_mute" android:textSize="11sp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <!--  Menu  -->
+        <LinearLayout android:id="@+id/rowStreak" style="@style/Flynn.Menu" android:orientation="horizontal">
+            <TextView style="@style/Flynn.MenuText" android:text="Chuỗi và thành tích"/>
+            <TextView android:id="@+id/tvStreakTag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/flynn_mute" android:textSize="12sp"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/rowRemind" style="@style/Flynn.Menu" android:orientation="horizontal">
+            <TextView style="@style/Flynn.MenuText" android:text="Nhắc nhở chăm sóc"/>
+            <TextView android:id="@+id/tvRemindTag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/flynn_mute" android:textSize="12sp"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/rowPosts" style="@style/Flynn.Menu" android:orientation="horizontal">
+            <TextView style="@style/Flynn.MenuText" android:text="Bài viết của tôi"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/rowSettings" style="@style/Flynn.Menu" android:orientation="horizontal">
+            <TextView style="@style/Flynn.MenuText" android:text="Cài đặt"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/rowLogout" style="@style/Flynn.Menu" android:orientation="horizontal">
+            <TextView style="@style/Flynn.MenuText" android:text="Đăng xuất"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
