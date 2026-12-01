@@ -11,10 +11,10 @@ import java.util.List;
 
 public class PlantSuggestionRepository {
 
-   
+
     private static final String COLLECTION = "cay_bach_khoa";
 
-   
+
     private static final String FIELD_NAME = "ten_tieng_viet";
 
     private final FirebaseFirestore db;
@@ -23,7 +23,7 @@ public class PlantSuggestionRepository {
         db = FirebaseFirestore.getInstance();
     }
 
-   
+
     public void getSuggestions(
             OnSuccessListener<List<PlantSuggestion>> successListener,
             OnFailureListener failureListener) {

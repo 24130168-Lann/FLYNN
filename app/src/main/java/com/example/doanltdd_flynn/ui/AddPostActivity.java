@@ -54,6 +54,10 @@ public class AddPostActivity extends AppCompatActivity {
 
     private List<PlantSuggestion> suggestions = new ArrayList<>();
     private boolean suggestionsLoaded = false;
+    // Trạng thái xử lý để tránh thao tác đồng thời
+    private boolean isProcessingImage = false;
+    private boolean isSaving = false;
+    private boolean isLoadingPost = false;
 
     // Ảnh: newImageBytes != null = có ảnh mới chọn; imageRemoved = người dùng bỏ ảnh cũ
     private byte[] newImageBytes = null;
@@ -72,8 +76,15 @@ public class AddPostActivity extends AppCompatActivity {
         UiUtil.applyEdgeToEdge(this, findViewById(R.id.root));
 
         user = FirebaseAuth.getInstance().getCurrentUser();
-        if (user == null) {
-            Toast.makeText(this, "Đăng nhập để đăng bài", Toast.LENGTH_SHORT).show();
+
+        if (user == null || user.isAnonymous()) {
+
+            Toast.makeText(
+                    this,
+                    "Vui lòng đăng nhập bằng tài khoản thành viên để đăng bài.",
+                    Toast.LENGTH_LONG
+            ).show();
+
             finish();
             return;
         }
@@ -120,29 +131,74 @@ public class AddPostActivity extends AppCompatActivity {
         executor.shutdown();
     }
 
-    // ===== Ảnh =====
+
+
 
     private void onImagePicked(Uri uri) {
-        if (uri == null) return;   // người dùng đóng bộ chọn
-        btnPickImage.setEnabled(false);
+
+        if (uri == null || !isScreenActive()) {
+            return;
+        }
+
+        if (isSaving || isProcessingImage) {
+            return;
+        }
+
+        isProcessingImage = true;
+        updateActionButtons();
+
+        // Dùng Application Context để tránh giữ Activity
+        // trong thời gian xử lý ảnh ở luồng nền.
+        android.content.Context appContext = getApplicationContext();
+
         executor.execute(() -> {
+
             try {
-                byte[] bytes = ImageUtil.compress(this, uri);
+
+                byte[] bytes = ImageUtil.compress(appContext, uri);
+
+                if (bytes == null || bytes.length == 0) {
+                    throw new java.io.IOException(
+                            "Ảnh không hợp lệ hoặc không thể nén."
+                    );
+                }
+
                 runOnUiThread(() -> {
-                    btnPickImage.setEnabled(true);
+
+                    if (!isScreenActive()) {
+                        return;
+                    }
+
+                    isProcessingImage = false;
+
                     newImageBytes = bytes;
                     imageRemoved = false;
+
                     showPreview();
+                    updateActionButtons();
                 });
+
             } catch (Exception e) {
+
                 runOnUiThread(() -> {
-                    btnPickImage.setEnabled(true);
-                    Toast.makeText(this, "Không đọc được ảnh: " + e.getMessage(),
-                            Toast.LENGTH_LONG).show();
+
+                    if (!isScreenActive()) {
+                        return;
+                    }
+
+                    isProcessingImage = false;
+                    updateActionButtons();
+
+                    Toast.makeText(
+                            this,
+                            "Không đọc được ảnh: " + e.getMessage(),
+                            Toast.LENGTH_LONG
+                    ).show();
                 });
             }
         });
     }
+
 
     // Hiển thị ảnh mới chọn, hoặc ảnh cũ của bài (khi sửa), hoặc ẩn đi
     private void showPreview() {
@@ -163,62 +219,160 @@ public class AddPostActivity extends AppCompatActivity {
         btnPickImage.setText(hasImage ? "Đổi ảnh" : "Thêm ảnh");
     }
 
-    // ===== Hashtag =====
+
+
 
     private void loadSuggestions() {
+
         postController.getPlantSuggestions(list -> {
-            if (isFinishing()) return;
-            suggestions = list;
-            suggestionsLoaded = true;
 
-            chipHashtags.removeAllViews();
-            int count = 0;
-            for (PlantSuggestion p : suggestions) {
-                if (count++ >= MAX_CHIPS) break;
-                Chip chip = (Chip) LayoutInflater.from(this)
-                        .inflate(R.layout.chip_hashtag, chipHashtags, false);
-                chip.setText(p.getName());
-                chip.setOnCheckedChangeListener((button, checked) -> {
-                    if (checked && countChecked() > PostController.MAX_HASHTAGS) {
-                        button.setChecked(false);
-                        Toast.makeText(this, "Chỉ gắn tối đa " + PostController.MAX_HASHTAGS
-                                + " cây", Toast.LENGTH_SHORT).show();
-                    }
-                });
-                chipHashtags.addView(chip);
-            }
-            applyEditingSelection();
-        }, e -> findViewById(R.id.tvHashtagLabel).setVisibility(View.GONE));
-    }
-
-    private void loadEditingPost() {
-        postController.getPost(editPostId, post -> {
-            if (isFinishing()) return;
-            if (post == null || !user.getUid().equals(post.getAuthorId())) {
-                Toast.makeText(this, "Không tìm thấy bài viết", Toast.LENGTH_SHORT).show();
-                finish();
+            if (!isScreenActive()) {
                 return;
             }
-            editingPost = post;
-            oldImageUrl = post.getImageUrl();
-            etContent.setText(post.getContent());
-            PostCategory c = post.getCategory() == null ? PostCategory.SHARE : post.getCategory();
-            actCategory.setText(c.getLabel(), false);
-            showPreview();
+
+            suggestions = list == null
+                    ? new ArrayList<>()
+                    : list;
+
+            suggestionsLoaded = true;
+            chipHashtags.removeAllViews();
+
+            int count = 0;
+
+            for (PlantSuggestion p : suggestions) {
+
+                if (p == null
+                        || p.getName() == null
+                        || p.getName().trim().isEmpty()
+                        || p.getPlantId() == null
+                        || p.getPlantId().trim().isEmpty()) {
+                    continue;
+                }
+
+                if (count >= MAX_CHIPS) {
+                    break;
+                }
+
+                count++;
+
+                Chip chip = (Chip) LayoutInflater.from(this)
+                        .inflate(
+                                R.layout.chip_hashtag,
+                                chipHashtags,
+                                false
+                        );
+
+                chip.setText(p.getName().trim());
+
+                // Giữ đúng ID của cây tương ứng với Chip
+                chip.setTag(p);
+
+                chip.setOnCheckedChangeListener((button, checked) -> {
+
+                    if (checked
+                            && countChecked() > PostController.MAX_HASHTAGS) {
+
+                        button.setChecked(false);
+
+                        Toast.makeText(
+                                this,
+                                "Chỉ gắn tối đa "
+                                        + PostController.MAX_HASHTAGS
+                                        + " cây",
+                                Toast.LENGTH_SHORT
+                        ).show();
+                    }
+                });
+
+                chipHashtags.addView(chip);
+            }
+
             applyEditingSelection();
+
         }, e -> {
-            Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
-            finish();
+
+            if (!isScreenActive()) {
+                return;
+            }
+
+            View label = findViewById(R.id.tvHashtagLabel);
+
+            if (label != null) {
+                label.setVisibility(View.GONE);
+            }
         });
     }
 
-    private void applyEditingSelection() {
-        if (editingPost == null || !suggestionsLoaded) return;
-        for (int i = 0; i < chipHashtags.getChildCount(); i++) {
-            Chip chip = (Chip) chipHashtags.getChildAt(i);
-            chip.setChecked(editingPost.getHashtags().contains(chip.getText().toString()));
-        }
+
+
+    private void loadEditingPost() {
+
+        isLoadingPost = true;
+        updateActionButtons();
+
+        postController.getPost(
+                editPostId,
+
+                post -> {
+
+                    if (!isScreenActive()) {
+                        return;
+                    }
+
+                    isLoadingPost = false;
+
+                    if (post == null
+                            || !user.getUid().equals(post.getAuthorId())) {
+
+                        updateActionButtons();
+
+                        Toast.makeText(
+                                this,
+                                "Không tìm thấy bài viết hoặc bạn không có quyền chỉnh sửa.",
+                                Toast.LENGTH_LONG
+                        ).show();
+
+                        finish();
+                        return;
+                    }
+
+                    editingPost = post;
+
+                    oldImageUrl = post.getImageUrl();
+
+                    etContent.setText(post.getContent());
+
+                    PostCategory category = post.getCategory() == null
+                            ? PostCategory.SHARE
+                            : post.getCategory();
+
+                    actCategory.setText(category.getLabel(), false);
+
+                    showPreview();
+                    applyEditingSelection();
+                    updateActionButtons();
+                },
+
+                error -> {
+
+                    if (!isScreenActive()) {
+                        return;
+                    }
+
+                    isLoadingPost = false;
+                    updateActionButtons();
+
+                    Toast.makeText(
+                            this,
+                            "Không tải được bài viết: " + error.getMessage(),
+                            Toast.LENGTH_LONG
+                    ).show();
+
+                    finish();
+                }
+        );
     }
+
 
     private int countChecked() {
         int n = 0;
@@ -228,26 +382,191 @@ public class AddPostActivity extends AppCompatActivity {
         return n;
     }
 
-    // ===== Lưu =====
+
+    /**
+     * Khôi phục các cây đã được gắn vào bài viết khi mở chế độ chỉnh sửa.
+     * Ưu tiên đối chiếu bằng plantId; nếu bài viết cũ chưa có plantIds
+     * thì đối chiếu bằng tên cây trong hashtags.
+     */
+    private void applyEditingSelection() {
+
+        if (editingPost == null || chipHashtags == null) {
+            return;
+        }
+
+        List<String> savedPlantIds = editingPost.getPlantIds();
+        List<String> savedHashtags = editingPost.getHashtags();
+
+        if (savedPlantIds == null) {
+            savedPlantIds = new ArrayList<>();
+        }
+
+        if (savedHashtags == null) {
+            savedHashtags = new ArrayList<>();
+        }
+
+        // Kiểm tra bài viết có ID cây hợp lệ hay không.
+        boolean hasSavedPlantIds = false;
+
+        for (String id : savedPlantIds) {
+            if (id != null && !id.trim().isEmpty()) {
+                hasSavedPlantIds = true;
+                break;
+            }
+        }
+
+        // Xóa lựa chọn cũ trước khi khôi phục để tránh chọn trùng
+        // nếu phương thức được gọi lại.
+        for (int i = 0; i < chipHashtags.getChildCount(); i++) {
+
+            View child = chipHashtags.getChildAt(i);
+
+            if (child instanceof Chip) {
+                ((Chip) child).setChecked(false);
+            }
+        }
+
+        int selectedCount = 0;
+
+        for (int i = 0; i < chipHashtags.getChildCount(); i++) {
+
+            View child = chipHashtags.getChildAt(i);
+
+            if (!(child instanceof Chip)) {
+                continue;
+            }
+
+            Chip chip = (Chip) child;
+
+            Object tag = chip.getTag();
+
+            if (!(tag instanceof PlantSuggestion)) {
+                continue;
+            }
+
+            PlantSuggestion suggestion = (PlantSuggestion) tag;
+
+            boolean shouldSelect = false;
+
+            if (hasSavedPlantIds) {
+
+                // Ưu tiên đối chiếu bằng ID cây.
+                String currentPlantId = suggestion.getPlantId();
+
+                if (currentPlantId != null) {
+
+                    for (String savedId : savedPlantIds) {
+
+                        if (savedId != null
+                                && currentPlantId.trim().equals(savedId.trim())) {
+
+                            shouldSelect = true;
+                            break;
+                        }
+                    }
+                }
+
+            } else {
+
+                // Tương thích với bài viết cũ chỉ lưu tên cây.
+                String currentName = suggestion.getName();
+
+                if (currentName != null) {
+
+                    for (String savedName : savedHashtags) {
+
+                        if (savedName != null
+                                && currentName.trim().equalsIgnoreCase(
+                                savedName.trim())) {
+
+                            shouldSelect = true;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // Chỉ khôi phục tối đa số cây được phép gắn.
+            if (shouldSelect
+                    && selectedCount < PostController.MAX_HASHTAGS) {
+
+                chip.setChecked(true);
+                selectedCount++;
+            }
+        }
+    }
+
 
     private void save() {
+        // Không cho lưu nhiều lần hoặc lưu khi đang tải bài cũ
+        if (isSaving || isLoadingPost) {
+            return;
+        }
+
+// Không cho lưu khi ảnh vẫn đang được xử lý
+        if (isProcessingImage) {
+
+            Toast.makeText(
+                    this,
+                    "Ảnh đang được xử lý, vui lòng đợi hoàn tất.",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return;
+        }
+
+// Kiểm tra lại tài khoản hiện tại
+        FirebaseUser currentUser = FirebaseAuth
+                .getInstance()
+                .getCurrentUser();
+
+        if (currentUser == null
+                || currentUser.isAnonymous()
+                || !currentUser.getUid().equals(user.getUid())) {
+
+            Toast.makeText(
+                    this,
+                    "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.",
+                    Toast.LENGTH_LONG
+            ).show();
+
+            finish();
+            return;
+        }
         String content = etContent.getText() == null ? "" : etContent.getText().toString();
         PostCategory category = PostCategory.fromLabel(
                 actCategory.getText() == null ? "" : actCategory.getText().toString());
 
         List<String> tags = new ArrayList<>();
         List<String> plantIds = new ArrayList<>();
+
         for (int i = 0; i < chipHashtags.getChildCount(); i++) {
+
             Chip chip = (Chip) chipHashtags.getChildAt(i);
-            if (!chip.isChecked()) continue;
-            String name = chip.getText().toString();
-            tags.add(name);
-            for (PlantSuggestion p : suggestions) {
-                if (name.equals(p.getName()) && p.getPlantId() != null) {
-                    plantIds.add(p.getPlantId());
-                    break;
-                }
+
+            if (!chip.isChecked()) {
+                continue;
             }
+
+            Object tag = chip.getTag();
+
+            if (!(tag instanceof PlantSuggestion)) {
+                continue;
+            }
+
+            PlantSuggestion selected = (PlantSuggestion) tag;
+
+            String name = selected.getName();
+            String plantId = selected.getPlantId();
+
+            if (name == null || name.trim().isEmpty()
+                    || plantId == null || plantId.trim().isEmpty()) {
+                continue;
+            }
+
+            // Hai danh sách luôn cùng thứ tự và số lượng
+            tags.add(name.trim());
+            plantIds.add(plantId.trim());
         }
 
         boolean editing = editPostId != null;
@@ -278,21 +597,79 @@ public class AddPostActivity extends AppCompatActivity {
         }
     }
 
+
     private void setSaving(boolean saving) {
-        btnSave.setEnabled(!saving);
-        btnPickImage.setEnabled(!saving);
-        if (saving && newImageBytes != null) btnSave.setText("Đang tải ảnh lên...");
+
+        isSaving = saving;
+        updateActionButtons();
     }
 
+    private void updateActionButtons() {
+
+        boolean busy = isSaving
+                || isProcessingImage
+                || isLoadingPost;
+
+        btnSave.setEnabled(!busy);
+        btnPickImage.setEnabled(!busy);
+        btnRemoveImage.setEnabled(!busy);
+
+        if (isSaving) {
+
+            btnSave.setText(
+                    newImageBytes != null
+                            ? "Đang tải ảnh lên..."
+                            : "Đang lưu..."
+            );
+
+        } else {
+
+            btnSave.setText(
+                    editPostId != null
+                            ? "Lưu thay đổi"
+                            : "Đăng bài"
+            );
+        }
+    }
+
+    private boolean isScreenActive() {
+
+        return !isFinishing() && !isDestroyed();
+    }
+
+
     private void onSaved(String message) {
+
+        if (!isScreenActive()) {
+            return;
+        }
+
         setSaving(false);
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+
+        Toast.makeText(
+                this,
+                message,
+                Toast.LENGTH_SHORT
+        ).show();
+
         finish();
     }
 
     private void onFailed(Exception e) {
+
+        if (!isScreenActive()) {
+            return;
+        }
+
         setSaving(false);
-        btnSave.setText(editPostId != null ? "Lưu thay đổi" : "Đăng bài");
-        Toast.makeText(this, e.getMessage(), Toast.LENGTH_LONG).show();
+
+        Toast.makeText(
+                this,
+                "Không thể lưu bài viết: " + e.getMessage(),
+                Toast.LENGTH_LONG
+        ).show();
     }
+
+
 }
+

@@ -47,7 +47,7 @@ public class PostRepository {
         return list;
     }
 
-    // ===== Bài viết =====
+
 
     public void insert(Post post,
                        OnSuccessListener<Void> successListener,
@@ -143,7 +143,7 @@ public class PostRepository {
                 .addOnFailureListener(failureListener);
     }
 
-    // ===== Thích =====
+
 
     public void setLike(String postId, String userId, boolean like,
                         OnSuccessListener<Void> successListener,
@@ -197,9 +197,12 @@ public class PostRepository {
                 .addOnFailureListener(failureListener);
     }
 
-    public void deleteComment(String postId, String commentId,
-                              OnSuccessListener<Void> successListener,
-                              OnFailureListener failureListener) {
+    public void deleteComment(
+            String postId,
+            String commentId,
+            String currentUserId,
+            OnSuccessListener<Void> successListener,
+            OnFailureListener failureListener) {
 
         WriteBatch batch = db.batch();
         batch.delete(comments(postId).document(commentId));
