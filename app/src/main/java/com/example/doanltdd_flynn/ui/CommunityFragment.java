@@ -23,8 +23,7 @@ import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import com.example.doanltdd_flynn.utils.AuthManager;
 
 public class CommunityFragment extends Fragment {
 
@@ -122,18 +121,8 @@ public class CommunityFragment extends Fragment {
     }
 
     private String currentUserId() {
-
-        FirebaseUser user = FirebaseAuth
-                .getInstance()
-                .getCurrentUser();
-
-        // Chưa đăng nhập hoặc đang sử dụng tài khoản ẩn danh
-        // đều được xem là khách.
-        if (user == null || user.isAnonymous()) {
-            return null;
-        }
-
-        return user.getUid();
+        // Khách (chưa đăng nhập) trả về null
+        return AuthManager.getUid(requireContext());
     }
     // Khách chỉ được xem, không đăng / thích / bình luận
     private boolean requireLogin(String action) {

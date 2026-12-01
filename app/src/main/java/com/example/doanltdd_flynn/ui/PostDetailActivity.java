@@ -24,8 +24,7 @@ import com.example.doanltdd_flynn.utils.UserUtil;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import com.example.doanltdd_flynn.utils.AuthManager;
 
 import java.util.Collections;
 import java.util.List;
@@ -35,7 +34,6 @@ public class PostDetailActivity extends AppCompatActivity {
     public static final String EXTRA_POST_ID = "post_id";
 
     private PostController postController;
-    private FirebaseUser user;
     private String userId;       // null nếu là khách
     private String postId;
 
@@ -67,8 +65,7 @@ public class PostDetailActivity extends AppCompatActivity {
             finish();
             return;
         }
-        user = FirebaseAuth.getInstance().getCurrentUser();
-        userId = user == null ? null : user.getUid();
+        userId = AuthManager.getUid(this);
         postController = new PostController();
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
@@ -176,7 +173,7 @@ public class PostDetailActivity extends AppCompatActivity {
         Comment c = new Comment();
         c.setPostId(postId);
         c.setAuthorId(userId);
-        c.setAuthorName(UserUtil.displayName(user));
+        c.setAuthorName(UserUtil.displayName(this));
         c.setContent(etComment.getText().toString());
 
         btnSend.setEnabled(false);

@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.doanltdd_flynn.ui.MyPlantsFragment;
+import com.example.doanltdd_flynn.ui.ProfileFragment;
 import com.example.doanltdd_flynn.ui.PlaceholderFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
@@ -174,9 +175,7 @@ public class MainActivity extends AppCompatActivity {
             return new CommunityFragment();
         }
 
-        return PlaceholderFragment.newInstance(
-                "Cá nhân\n(bạn phụ trách Cá nhân sẽ thay phần này)"
-        );
+        return new ProfileFragment();
     }
 
     @Override

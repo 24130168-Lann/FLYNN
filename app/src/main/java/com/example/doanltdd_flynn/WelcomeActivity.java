@@ -1,7 +1,7 @@
 package com.example.doanltdd_flynn;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -20,16 +20,10 @@ public class WelcomeActivity extends AppCompatActivity {
         btnLogin = findViewById(R.id.btnLogin);
         btnRegister = findViewById(R.id.btnRegister);
 
-        btnLogin.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "Màn hình đăng nhập đang được hoàn thiện",
-                    Toast.LENGTH_SHORT).show();
-        });
+        btnLogin.setOnClickListener(v ->
+                startActivity(new Intent(this, LoginActivity.class)));
 
-        btnRegister.setOnClickListener(v -> {
-            Toast.makeText(this,
-                    "Màn hình tạo tài khoản đang được hoàn thiện",
-                    Toast.LENGTH_SHORT).show();
-        });
+        btnRegister.setOnClickListener(v ->
+                startActivity(new Intent(this, RegisterActivity.class)));
     }
 }

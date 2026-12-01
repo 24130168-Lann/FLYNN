@@ -12,8 +12,11 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
+        android:background="@color/flynn_background"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:title="Đăng bài viết" />
+        app:navigationIconTint="@color/flynn_green_dark"
+        app:title="Đăng bài viết"
+        app:titleTextColor="@color/flynn_green_dark" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -31,7 +34,12 @@
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Chuyên mục">
+                android:hint="Chuyên mục"
+                app:boxBackgroundColor="@color/white"
+                app:boxStrokeColor="@color/flynn_green"
+                app:hintTextColor="@color/flynn_green"
+                app:cursorColor="@color/flynn_green"
+                app:endIconTint="@color/flynn_green">
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/actCategory"
@@ -46,17 +54,35 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:hint="Bạn muốn chia sẻ điều gì? *"
+                app:boxBackgroundColor="@color/white"
+                app:boxCornerRadiusBottomEnd="14dp"
+                app:boxCornerRadiusBottomStart="14dp"
+                app:boxCornerRadiusTopEnd="14dp"
+                app:boxCornerRadiusTopStart="14dp"
+                app:boxStrokeWidth="1.5dp"
+                app:boxStrokeWidthFocused="2.5dp"
+                app:counterOverflowTextColor="@color/flynn_accent"
+                app:boxStrokeColor="@color/flynn_green"
+                app:hintTextColor="@color/flynn_green"
+                app:cursorColor="@color/flynn_green"
                 app:counterEnabled="true"
-                app:counterMaxLength="1000">
+                app:counterMaxLength="1000"
+                app:counterTextColor="@color/flynn_green_dark">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="top"
+                    android:hint="Viết nội dung bài viết của bạn..."
                     android:inputType="textMultiLine|textCapSentences"
                     android:maxLength="1000"
-                    android:minLines="6" />
+                    android:minLines="6"
+                    android:padding="16dp"
+                    android:textColor="@color/flynn_green_dark"
+                    android:textColorHint="@color/flynn_text_hint"
+                    android:textCursorDrawable="@null"
+                    android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Ảnh đính kèm -->
@@ -66,7 +92,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:visibility="gone"
-                app:cardBackgroundColor="@color/flynn_green_light"
+                app:cardBackgroundColor="@color/flynn_mint"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp">
@@ -91,7 +117,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Thêm ảnh" />
+                    android:text="Thêm ảnh"
+                    android:textColor="@color/flynn_green"
+                    app:icon="@drawable/ic_image"
+                    app:iconTint="@color/flynn_green"
+                    app:strokeColor="@color/flynn_green" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRemoveImage"
@@ -100,6 +130,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="Xóa ảnh"
+                    android:textColor="@color/flynn_accent"
                     android:visibility="gone" />
             </LinearLayout>
 
@@ -109,7 +140,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:text="Gắn cây trong Bách khoa (tối đa 3)"
-                android:textColor="@color/flynn_text"
+                android:textColor="@color/flynn_green_dark"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
@@ -124,7 +155,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="20dp"
-                android:text="Đăng bài" />
+                android:backgroundTint="@color/flynn_green"
+                android:text="Đăng bài"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:cornerRadius="16dp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

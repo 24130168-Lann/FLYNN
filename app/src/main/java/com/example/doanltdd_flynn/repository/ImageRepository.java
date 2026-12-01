@@ -1,10 +1,11 @@
-
 package com.example.doanltdd_flynn.repository;
 
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
+
+import android.util.Base64;
 
 import java.util.UUID;
 
@@ -16,32 +17,17 @@ public class ImageRepository {
         storage = FirebaseStorage.getInstance();
     }
 
-    // Tải ảnh JPEG đã nén lên Firebase Storage.
-    // Trả về download URL sau khi tải thành công.
-    public void upload(
-            String userId,
-            byte[] jpegBytes,
-            OnSuccessListener<String> successListener,
-            OnFailureListener failureListener
-    ) {
+    // Ảnh lưu trong tài liệu Firestore (data URI) khi không dùng được Storage. Giới hạn ~1 MiB/tài liệu.
+    private static final int MAX_INLINE_BYTES = 700 * 1024;
 
-        if (userId == null || userId.trim().isEmpty()) {
+    // Tải ảnh (JPEG đã nén) lên Storage, trả về đường dẫn tải về.
+    // Nếu Storage lỗi / chưa bật / luật chặn / quá thời gian thì tự lưu ảnh ngay trong bài viết (data URI).
+    public void upload(String userId, byte[] jpegBytes,
+                       OnSuccessListener<String> successListener,
+                       OnFailureListener failureListener) {
 
-            failureListener.onFailure(
-                    new IllegalArgumentException("Thiếu UID người dùng")
-            );
-
-            return;
-        }
-
-        if (jpegBytes == null || jpegBytes.length == 0) {
-
-            failureListener.onFailure(
-                    new IllegalArgumentException("Dữ liệu ảnh rỗng")
-            );
-
-            return;
-        }
+        storage.setMaxUploadRetryTimeMillis(10_000);
+        storage.setMaxOperationRetryTimeMillis(10_000);
 
         StorageReference ref = storage.getReference()
                 .child("bai_viet")
@@ -49,59 +35,29 @@ public class ImageRepository {
                 .child(UUID.randomUUID() + ".jpg");
 
         ref.putBytes(jpegBytes)
-
                 .continueWithTask(task -> {
-
-                    if (!task.isSuccessful()) {
-
-                        Exception error = task.getException();
-
-                        if (error != null) {
-                            throw error;
-                        }
-
-                        throw new IllegalStateException(
-                                "Không thể tải ảnh lên Firebase Storage"
-                        );
-                    }
-
+                    if (!task.isSuccessful()) throw task.getException();
                     return ref.getDownloadUrl();
                 })
-
-                .addOnSuccessListener(uri -> {
-
-                    if (uri == null) {
-
-                        failureListener.onFailure(
-                                new IllegalStateException(
-                                        "Không lấy được đường dẫn ảnh"
-                                )
-                        );
-
+                .addOnSuccessListener(uri -> successListener.onSuccess(uri.toString()))
+                .addOnFailureListener(e -> {
+                    if (jpegBytes.length > MAX_INLINE_BYTES) {
+                        failureListener.onFailure(new Exception(
+                                "Không tải ảnh lên được (" + e.getMessage()
+                                        + "). Ảnh quá lớn, hãy chọn ảnh nhỏ hơn."));
                         return;
                     }
-
-                    successListener.onSuccess(uri.toString());
-                })
-
-                .addOnFailureListener(failureListener);
+                    successListener.onSuccess("data:image/jpeg;base64,"
+                            + Base64.encodeToString(jpegBytes, Base64.NO_WRAP));
+                });
     }
 
-    // Xóa ảnh theo download URL.
-    // Đây là thao tác bất đồng bộ và hiện không chặn nghiệp vụ chính.
+    // Xóa ảnh cũ theo đường dẫn, lỗi thì bỏ qua (không ảnh hưởng bài viết)
     public void deleteByUrl(String url) {
-
-        if (url == null || url.trim().isEmpty()) {
-            return;
-        }
-
+        if (url == null || url.trim().isEmpty() || url.startsWith("data:")) return;
         try {
-
-            storage.getReferenceFromUrl(url)
-                    .delete();
-
+            storage.getReferenceFromUrl(url).delete();
         } catch (Exception ignored) {
-            // Không để lỗi xóa ảnh làm hỏng thao tác khác.
         }
     }
 }

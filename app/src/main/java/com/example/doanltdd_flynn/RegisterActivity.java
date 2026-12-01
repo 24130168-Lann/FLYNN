@@ -2,14 +2,16 @@ package com.example.doanltdd_flynn;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.doanltdd_flynn.utils.AuthManager;
+
+
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -21,8 +23,6 @@ public class RegisterActivity extends AppCompatActivity {
     private TextInputEditText edtName, edtEmail, edtPassword, edtConfirm;
     private MaterialButton btnRegister;
     private ProgressBar progress;
-
-    private final Handler handler = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -84,15 +84,17 @@ public class RegisterActivity extends AppCompatActivity {
         performRegister(name, email, password);
     }
 
-    /**
-     * TODO: thay bằng lời gọi thật (Firebase Auth / API server).
-     * Hiện tại chỉ giả lập chờ 0,8 giây rồi coi như đăng ký thành công.
-     */
+    // Đăng ký giả lập: lưu tài khoản trong máy rồi đăng nhập luôn
     private void performRegister(String name, String email, String password) {
-        handler.postDelayed(() -> {
-            setLoading(false);
-            onRegisterSuccess(name);
-        }, 800);
+        AuthManager.Result r = AuthManager.register(this, name, email, password);
+        setLoading(false);
+
+        if (!r.ok) {
+            tilEmail.setError(r.message);
+            edtEmail.requestFocus();
+            return;
+        }
+        onRegisterSuccess(name);
     }
 
     private void onRegisterSuccess(String name) {
@@ -113,9 +115,4 @@ public class RegisterActivity extends AppCompatActivity {
         return e.getText() == null ? "" : e.getText().toString().trim();
     }
 
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        handler.removeCallbacksAndMessages(null);
-    }
 }

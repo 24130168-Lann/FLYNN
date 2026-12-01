@@ -2,8 +2,6 @@ package com.example.doanltdd_flynn;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.ProgressBar;
@@ -11,6 +9,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.doanltdd_flynn.utils.AuthManager;
+
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -22,8 +23,6 @@ public class LoginActivity extends AppCompatActivity {
     private TextInputEditText edtEmail, edtPassword;
     private MaterialButton btnLogin;
     private ProgressBar progress;
-
-    private final Handler handler = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,15 +74,22 @@ public class LoginActivity extends AppCompatActivity {
         performLogin(email, password);
     }
 
-    /**
-     * TODO: thay bằng lời gọi thật (Firebase Auth / API server).
-     * Hiện tại chỉ giả lập chờ 0,8 giây rồi coi như đăng nhập thành công.
-     */
+    // Đăng nhập giả lập: kiểm tra với tài khoản đã đăng ký trong máy
     private void performLogin(String email, String password) {
-        handler.postDelayed(() -> {
-            setLoading(false);
-            onLoginSuccess(null);
-        }, 800);
+        AuthManager.Result r = AuthManager.login(this, email, password);
+        setLoading(false);
+
+        if (!r.ok) {
+            if (r.field == AuthManager.FIELD_EMAIL) {
+                tilEmail.setError(r.message);
+                edtEmail.requestFocus();
+            } else {
+                tilPassword.setError(r.message);
+                edtPassword.requestFocus();
+            }
+            return;
+        }
+        onLoginSuccess(AuthManager.getName(this));
     }
 
     private void onLoginSuccess(String displayName) {
@@ -103,9 +109,4 @@ public class LoginActivity extends AppCompatActivity {
         return e.getText() == null ? "" : e.getText().toString().trim();
     }
 
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        handler.removeCallbacksAndMessages(null);
-    }
 }

@@ -46,4 +46,6 @@
     <color name="flynn_green_soft">#FFDCE7E0</color>
     <color name="flynn_border">#FFE2DFD5</color>
     <color name="day_off">#FFEAE8E1</color>
+    <color name="flynn_mint">#FFC9DCCF</color>        <!-- xanh nhạt: viền chip, khung ảnh -->
+    <color name="flynn_accent">#FFE08A2E</color>      <!-- cam: nút Xóa ảnh, cảnh báo quá ký tự -->
 </resources>

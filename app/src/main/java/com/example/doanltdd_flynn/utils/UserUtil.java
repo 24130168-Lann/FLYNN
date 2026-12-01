@@ -3,6 +3,12 @@ package com.example.doanltdd_flynn.utils;
 import com.google.firebase.auth.FirebaseUser;
 
 public final class UserUtil {
+
+    // Tên hiển thị theo tài khoản giả lập hiện tại
+    public static String displayName(android.content.Context context) {
+        return AuthManager.getName(context);
+    }
+
     private UserUtil() {
     }
 

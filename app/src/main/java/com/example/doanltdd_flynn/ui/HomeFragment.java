@@ -24,8 +24,7 @@ import com.example.doanltdd_flynn.controller.MyPlantController;
 import com.example.doanltdd_flynn.modell.MyPlant;
 import com.example.doanltdd_flynn.modell.StreakSummary;
 import com.example.doanltdd_flynn.utils.ChuoiUtil;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import com.example.doanltdd_flynn.utils.AuthManager;
 
 import java.text.SimpleDateFormat;
 import java.time.DayOfWeek;
@@ -53,9 +52,8 @@ public class HomeFragment extends Fragment {
 
     }
 
-    private static boolean kiemTraKhach() {
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-        return user == null || user.isAnonymous();
+    private boolean kiemTraKhach() {
+        return AuthManager.isGuest(requireContext());
     }
 
     @Nullable
@@ -147,11 +145,9 @@ public class HomeFragment extends Fragment {
 
         String tenNguoiDung;
 
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (!laKhach) {
 
-        if (!laKhach && user != null) {
-
-            String ten = user.getDisplayName();
+            String ten = AuthManager.getName(requireContext());
 
             tenNguoiDung = (ten != null && !ten.trim().isEmpty())
                     ? ten.trim()
@@ -240,11 +236,9 @@ public class HomeFragment extends Fragment {
 
     private void taiDuLieuTrangChu() {
 
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (AuthManager.isGuest(requireContext())) return;
 
-        if (user == null) return;
-
-        final String userId = user.getUid();
+        final String userId = AuthManager.getUid(requireContext());
 
         myPlantController.getMyPlants(
                 userId,

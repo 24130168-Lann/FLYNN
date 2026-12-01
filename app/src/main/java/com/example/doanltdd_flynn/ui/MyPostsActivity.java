@@ -18,8 +18,7 @@ import com.example.doanltdd_flynn.modell.Post;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import com.example.doanltdd_flynn.utils.AuthManager;
 
 import java.util.List;
 
@@ -51,9 +50,7 @@ public class MyPostsActivity extends AppCompatActivity {
         postController = new PostController();
 
         // Kiểm tra tài khoản hiện tại
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
-
-        if (user == null || user.isAnonymous()) {
+        if (AuthManager.isGuest(this)) {
 
             tvEmpty.setText("Vui lòng đăng nhập để xem bài viết của bạn.");
             tvEmpty.setVisibility(View.VISIBLE);
@@ -62,7 +59,7 @@ public class MyPostsActivity extends AppCompatActivity {
             return;
         }
 
-        currentUserId = user.getUid();
+        currentUserId = AuthManager.getUid(this);
 
         // Khởi tạo Adapter sử dụng chung với Cộng đồng
         adapter = new PostAdapter(
